@@ -80,7 +80,8 @@ try {
                 ? { status: 500, body: '<b>Save failed</b>' }
                 : { contentType: 'text/css', body: css.replaceAll('__LOGO_URL__', JSON.stringify(base + '/logoswap/image?v=1')) });
             if (request.method() !== 'GET') {
-                assert.equal(request.headers()['x-emby-token'], 'test-admin-token');
+                assert.equal(request.headers()['authorization'], 'MediaBrowser Token="test-admin-token"');
+                assert.equal(request.headers()['x-emby-token'], undefined, 'legacy auth is disabled by default on Jellyfin 12');
                 writes.push(request.method() + ' ' + path);
                 if (path.endsWith('/delete')) hasLogo = false;
                 if (path.endsWith('/favicon')) hasFavicon = request.method() === 'POST';

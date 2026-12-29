@@ -118,7 +118,7 @@
                 async function request(path, options) {
                     options = options || {};
                     options.credentials = 'include';
-                    options.headers = { 'X-Emby-Token': ApiClient.accessToken() };
+                    options.headers = { 'Authorization': 'MediaBrowser Token="' + ApiClient.accessToken() + '"' };
                     var response = await fetch(ApiClient.getUrl('logoswap/' + path), options);
                     if (!response.ok) {
                         throw new Error((await response.text()) || 'Request failed (' + response.status + ')');
